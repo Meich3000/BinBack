@@ -21,7 +21,7 @@ jobs:
           global-json-file: global.json
 
       - name: Test
-        run: dotnet test -c Release --filter "Category!=UiRender" # render harness needs a desktop session; run locally
+        run: dotnet test -c Release --filter "Category!=UiRender&Category!=DesktopSession" # need a Windows 11 desktop session; run locally
 
       - name: Publish
         run: dotnet publish src/BinBack.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish

@@ -273,8 +273,10 @@ dotnet publish src/BinBack.App -c Release -r win-x64 --self-contained -p:Publish
 
 - Ergebnis: `publish\BinBack.exe` (self-contained, komprimiert, ~70 MB) plus `.pdb` (nicht ausliefern).
 - CI: `.github/workflows/build.yml` (Windows, `permissions: contents: read`) führt die Tests mit
-  `--filter "Category!=UiRender"` und denselben Publish aus und lädt `publish/` als Artefakt hoch. Der Render-Test
-  (siehe 4) braucht eine Desktop-Sitzung und läuft nur lokal: `dotnet test -c Release` (alles) oder einzeln
+  `--filter "Category!=UiRender&Category!=DesktopSession"` und denselben Publish aus und lädt `publish/` als Artefakt
+  hoch. Der Render-Test (siehe 4) und die Kategorie `DesktopSession` (Explorer ohne Adminrechte, WMI-Klasse der
+  Systemwiederherstellung, Registry-Typen von Windows 11 — fehlen auf dem Server-Runner) brauchen einen echten
+  Windows-11-Desktop und laufen nur lokal: `dotnet test -c Release` (alles) oder einzeln
   `dotnet test -c Release --filter "Category=UiRender"`; Bilder in `tests/ui-renders/` ansehen.
 - Tests ohne Admin-Rechte prüfen bei elevierten Pfaden den Ablehnungsfall; einige Erfolgspfade laufen nur aus einer
   Admin-Konsole (z. B. `dotnet test --filter "FullyQualifiedName~De_elevated"`). Echte Deinstallations-/Löschtests nur

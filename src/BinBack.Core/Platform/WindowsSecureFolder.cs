@@ -57,9 +57,10 @@ public sealed class WindowsSecureFolder(string baseFolder) : ISecureFolder
 
     public void EnsureSecure(string path)
     {
+        var segments = SegmentsBelowBase(path); // rejects a path outside the base before anything is created
         var level = BaseFolder;
         EnsureLevel(level);
-        foreach (var segment in SegmentsBelowBase(path))
+        foreach (var segment in segments)
         {
             level = Path.Combine(level, segment);
             EnsureLevel(level);

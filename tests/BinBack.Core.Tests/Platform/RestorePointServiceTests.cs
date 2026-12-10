@@ -243,6 +243,7 @@ public class RestorePointServiceTests
 
     /// <summary>Read-only: queries the System Restore configuration and existing points; never creates one.</summary>
     [Fact]
+    [Trait("Category", "DesktopSession")] // needs a real Windows 11 desktop (not the CI server runner)
     public void Real_wmi_reads_are_read_only_smoke()
     {
         var wmi = new WindowsSystemRestore();

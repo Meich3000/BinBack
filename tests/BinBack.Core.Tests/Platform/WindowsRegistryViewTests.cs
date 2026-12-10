@@ -91,6 +91,7 @@ public sealed class WindowsRegistryViewTests : IDisposable
     }
 
     [Fact]
+    [Trait("Category", "DesktopSession")] // needs a real Windows 11 desktop (not the CI server runner)
     public void GetTypedValues_reports_kinds_of_system_values_read_only()
     {
         var current = _reg.GetTypedValues(@"HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion", RegArch.X64);

@@ -104,6 +104,7 @@ public class JobObjectProcessRunnerTests
     /// 0). Otherwise it must fail with <see cref="DeElevationException"/> — never silently start with this process's token.
     /// </summary>
     [Fact]
+    [Trait("Category", "DesktopSession")] // needs a real Windows 11 desktop (not the CI server runner)
     public async Task De_elevated_start_runs_as_the_shell_user_or_fails_without_fallback()
     {
         using var identity = WindowsIdentity.GetCurrent();
