@@ -1,0 +1,144 @@
+<Page x:Class="BinBack.App.Views.HistoryPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:res="clr-namespace:BinBack.App.Resources"
+      xmlns:views="clr-namespace:BinBack.App.Views"
+      xmlns:vm="clr-namespace:BinBack.App.ViewModels"
+      mc:Ignorable="d"
+      d:DataContext="{d:DesignInstance Type=vm:HistoryViewModel}"
+      Title="{x:Static res:Strings.Nav_History}"
+      Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+      ScrollViewer.CanContentScroll="False">
+    <!-- CanContentScroll=False: the backups scroll in their own ScrollViewer, title and buttons stay (see ProgramsPage). -->
+    <Page.Resources>
+        <views:VisibilityConverter x:Key="Visible" />
+        <Style x:Key="Cell" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,12,0" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}" />
+        </Style>
+        <Style x:Key="Header" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,0,12,0" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="16,0,16,16" Grid.IsSharedSizeScope="True">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Title, explanation, actions -->
+        <Grid Grid.Row="0" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                <TextBlock FontSize="20" FontWeight="SemiBold" Text="{x:Static res:Strings.Nav_History}" />
+                <TextBlock Margin="0,4,0,0"
+                           TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                           Text="{x:Static res:Strings.History_Intro}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                <ui:Button Content="{x:Static res:Strings.DeleteOld}" Command="{Binding DeleteOldCommand}">
+                    <ui:Button.Icon>
+                        <ui:SymbolIcon Symbol="Delete24" />
+                    </ui:Button.Icon>
+                </ui:Button>
+                <ui:Button Margin="8,0,0,0"
+                           Command="{Binding RefreshCommand}"
+                           ToolTip="{x:Static res:Strings.Refresh}"
+                           AutomationProperties.Name="{x:Static res:Strings.Refresh}">
+                    <ui:Button.Icon>
+                        <ui:SymbolIcon Symbol="ArrowClockwise24" />
+                    </ui:Button.Icon>
+                </ui:Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- Unsafe backup folder or read error -->
+        <ui:InfoBar Grid.Row="1"
+                    Margin="0,0,0,8"
+                    Severity="Warning"
+                    IsClosable="False"
+                    Message="{Binding ErrorText}"
+                    IsOpen="{Binding HasError, Mode=OneWay}" />
+
+        <!-- Column headers; the last column shares the rows' "Rückgängig" width, so the star columns line up -->
+        <Grid Grid.Row="2" Margin="8,0,8,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="150" />
+                <ColumnDefinition Width="80" />
+                <ColumnDefinition Width="90" />
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="UndoButton" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Style="{StaticResource Header}" Text="{x:Static res:Strings.Column_Program}" />
+            <TextBlock Grid.Column="1" Style="{StaticResource Header}" Text="{x:Static res:Strings.Column_BackupDate}" />
+            <TextBlock Grid.Column="2" Style="{StaticResource Header}" Text="{x:Static res:Strings.Column_Items}" />
+            <TextBlock Grid.Column="3" Style="{StaticResource Header}" Text="{x:Static res:Strings.Column_Size}" />
+            <TextBlock Grid.Column="4" Style="{StaticResource Header}" Text="{x:Static res:Strings.Column_Folder}" />
+        </Grid>
+
+        <TextBlock Grid.Row="3"
+                   Margin="8,8,0,0"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                   Text="{x:Static res:Strings.History_Empty}"
+                   Visibility="{Binding IsEmpty, Converter={StaticResource Visible}}" />
+
+        <Grid Grid.Row="4">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl ItemsSource="{Binding Backups}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:BackupRow}">
+                            <Border Margin="0,2"
+                                    Padding="8,6"
+                                    CornerRadius="4"
+                                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*" />
+                                        <ColumnDefinition Width="150" />
+                                        <ColumnDefinition Width="80" />
+                                        <ColumnDefinition Width="90" />
+                                        <ColumnDefinition Width="2*" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="UndoButton" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Style="{StaticResource Cell}" Text="{Binding ProgramName}" />
+                                    <TextBlock Grid.Column="1" Style="{StaticResource Cell}" Text="{Binding DateText}" />
+                                    <TextBlock Grid.Column="2" Style="{StaticResource Cell}" Text="{Binding ItemCount}" />
+                                    <TextBlock Grid.Column="3" Style="{StaticResource Cell}" Text="{Binding SizeText}" />
+                                    <TextBlock Grid.Column="4" Style="{StaticResource Cell}" Text="{Binding FolderName}" />
+                                    <ui:Button Grid.Column="5"
+                                               Content="{x:Static res:Strings.Undo}"
+                                               Command="{Binding DataContext.UndoCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                               CommandParameter="{Binding}">
+                                        <ui:Button.Icon>
+                                            <ui:SymbolIcon Symbol="ArrowUndo24" />
+                                        </ui:Button.Icon>
+                                    </ui:Button>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <ui:ProgressRing HorizontalAlignment="Center"
+                             VerticalAlignment="Center"
+                             IsIndeterminate="True"
+                             Visibility="{Binding IsBusy, Converter={StaticResource Visible}}" />
+        </Grid>
+    </Grid>
+</Page>

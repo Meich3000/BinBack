@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BinBack.Core", "src\BinBack.Core\BinBack.Core.csproj", "{A3175E27-1584-4900-B955-9BE34E168F16}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BinBack.App", "src\BinBack.App\BinBack.App.csproj", "{477D9CB1-B1BC-48E8-AA10-DD8633231EFC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BinBack.Core.Tests", "tests\BinBack.Core.Tests\BinBack.Core.Tests.csproj", "{569285BC-6CF1-4179-A978-683CD0940C64}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BinBack.App.Tests", "tests\BinBack.App.Tests\BinBack.App.Tests.csproj", "{89E509DA-D57B-4D88-AA07-1E897AA68BD8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A3175E27-1584-4900-B955-9BE34E168F16}.Debug|x64.ActiveCfg = Debug|x64
+		{A3175E27-1584-4900-B955-9BE34E168F16}.Debug|x64.Build.0 = Debug|x64
+		{A3175E27-1584-4900-B955-9BE34E168F16}.Release|x64.ActiveCfg = Release|x64
+		{A3175E27-1584-4900-B955-9BE34E168F16}.Release|x64.Build.0 = Release|x64
+		{477D9CB1-B1BC-48E8-AA10-DD8633231EFC}.Debug|x64.ActiveCfg = Debug|x64
+		{477D9CB1-B1BC-48E8-AA10-DD8633231EFC}.Debug|x64.Build.0 = Debug|x64
+		{477D9CB1-B1BC-48E8-AA10-DD8633231EFC}.Release|x64.ActiveCfg = Release|x64
+		{477D9CB1-B1BC-48E8-AA10-DD8633231EFC}.Release|x64.Build.0 = Release|x64
+		{569285BC-6CF1-4179-A978-683CD0940C64}.Debug|x64.ActiveCfg = Debug|x64
+		{569285BC-6CF1-4179-A978-683CD0940C64}.Debug|x64.Build.0 = Debug|x64
+		{569285BC-6CF1-4179-A978-683CD0940C64}.Release|x64.ActiveCfg = Release|x64
+		{569285BC-6CF1-4179-A978-683CD0940C64}.Release|x64.Build.0 = Release|x64
+		{89E509DA-D57B-4D88-AA07-1E897AA68BD8}.Debug|x64.ActiveCfg = Debug|x64
+		{89E509DA-D57B-4D88-AA07-1E897AA68BD8}.Debug|x64.Build.0 = Debug|x64
+		{89E509DA-D57B-4D88-AA07-1E897AA68BD8}.Release|x64.ActiveCfg = Release|x64
+		{89E509DA-D57B-4D88-AA07-1E897AA68BD8}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A3175E27-1584-4900-B955-9BE34E168F16} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{477D9CB1-B1BC-48E8-AA10-DD8633231EFC} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{569285BC-6CF1-4179-A978-683CD0940C64} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{89E509DA-D57B-4D88-AA07-1E897AA68BD8} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+	EndGlobalSection
+EndGlobal

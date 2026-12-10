@@ -1,0 +1,13 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="System.IO.Abstractions" Version="23.1.1" />
+    <PackageReference Include="System.Management" Version="10.0.16" />
+    <PackageReference Include="TaskScheduler" Version="2.12.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BinBack.Core.Tests" />
+  </ItemGroup>
+
+</Project>

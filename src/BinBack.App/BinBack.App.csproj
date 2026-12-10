@@ -1,0 +1,68 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Published file name: BinBack.exe (namespaces stay BinBack.App). -->
+    <AssemblyName>BinBack</AssemblyName>
+    <RootNamespace>BinBack.App</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- EXE icon (Explorer, taskbar); built from Assets\logo.svg by Assets\make_icons.py. -->
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <!-- English (neutral) resources live in the main assembly; German in the "de" satellite. -->
+    <NeutralLanguage>en</NeutralLanguage>
+    <SatelliteResourceLanguages>en;de</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BinBack.Core\BinBack.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.1" />
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+  </ItemGroup>
+
+  <!--
+    Strongly typed accessor BinBack.App.Resources.Strings, generated from Resources\Strings.resx before every
+    compile. A target (instead of StronglyTyped* metadata on the EmbeddedResource) is needed because WPF's temporary
+    markup-compile project (*_wpftmp.csproj) only runs CoreCompile, not resource generation, and the XAML/C# code needs
+    the type in both passes. Public, so XAML can use {x:Static res:Strings.Key}. The real .resources (neutral English in
+    the main assembly, German in the "de" satellite) are still produced by the normal resource build.
+  -->
+  <Target Name="GenerateStringsAccessor" BeforeTargets="CoreCompile">
+    <GenerateResource Sources="Resources\Strings.resx"
+                      OutputResources="$(IntermediateOutputPath)Strings.accessor.resources"
+                      StronglyTypedLanguage="CSharp"
+                      StronglyTypedNamespace="BinBack.App.Resources"
+                      StronglyTypedClassName="Strings"
+                      StronglyTypedManifestPrefix="BinBack.App.Resources"
+                      StronglyTypedFileName="$(IntermediateOutputPath)Strings.Designer.cs"
+                      PublicClass="true"
+                      ExecuteAsTool="false" />
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)Strings.Designer.cs" />
+      <FileWrites Include="$(IntermediateOutputPath)Strings.Designer.cs;$(IntermediateOutputPath)Strings.accessor.resources" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <!-- Window and title bar icon (pack://application:,,,/BinBack;component/Assets/...). -->
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\logo-256.png" />
+    <None Include="Assets\logo.svg;Assets\logo-small.svg;Assets\make_icons.py" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- License texts shown under Settings > About (Services\LicenseTexts.cs); the EXE carries its own notices. -->
+    <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.md" LogicalName="Licenses/THIRD-PARTY-NOTICES.md" />
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="Licenses/LICENSE" />
+    <EmbeddedResource Include="..\..\licenses\*.txt" LogicalName="Licenses/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BinBack.App.Tests" />
+  </ItemGroup>
+
+</Project>

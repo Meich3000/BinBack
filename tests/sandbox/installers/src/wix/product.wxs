@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  BinBack sandbox test MSI (WiX Toolset v5). Built twice by build-test-installers.ps1:
+    - "BinBackTest MSI"            standalone MSI (visible in Programs and Features)
+    - "BinBackTest Bundle Payload" chained into the Burn bundle (bundle.wxs). This file does not set
+      ARPSYSTEMCOMPONENT; the entry is hidden because Burn passes ARPSYSTEMCOMPONENT=1 to packages whose
+      MsiPackage/@Visible is "no" (the default).
+  Variables: ProductName, UpgradeCode, PayloadDir.
+
+  Leftovers by design (Permanent components, never removed by msiexec /x):
+    - %ProgramData%\<ProductName>\settings.ini
+    - HKLM\SOFTWARE\BinBackTest Vendor\<ProductName> (value InstallPath)
+  Refuses to install outside Windows Sandbox (LogonUser WDAGUtilityAccount) unless ALLOWHOST=1 (test VM);
+  uninstall is always allowed.
+  Runtime leftovers: start the Start-menu shortcut once (BinBackTestTool.exe writes AppData/ProgramData/HKCU data).
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="$(var.ProductName)"
+           Manufacturer="BinBackTest Vendor"
+           Version="1.0.0.0"
+           UpgradeCode="$(var.UpgradeCode)"
+           Scope="perMachine">
+    <Launch Condition="Installed OR LogonUser~=&quot;WDAGUtilityAccount&quot; OR ALLOWHOST=&quot;1&quot;"
+            Message="BinBack test package: run only inside Windows Sandbox (test VM: ALLOWHOST=1)." />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <!-- InstallLocation in the Uninstall entry (not set by Windows Installer on its own). -->
+    <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLFOLDER]" After="CostFinalize" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="VendorFolder" Name="BinBackTest Vendor">
+        <Directory Id="INSTALLFOLDER" Name="$(var.ProductName)" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="MenuFolder" Name="$(var.ProductName)" />
+    </StandardDirectory>
+    <StandardDirectory Id="CommonAppDataFolder">
+      <Directory Id="DataFolder" Name="$(var.ProductName)" />
+    </StandardDirectory>
+
+    <Feature Id="Main">
+      <Component Directory="INSTALLFOLDER">
+        <File Source="$(var.PayloadDir)\BinBackTestTool.exe" KeyPath="yes" />
+      </Component>
+      <Component Directory="INSTALLFOLDER">
+        <File Source="$(var.PayloadDir)\readme.txt" KeyPath="yes" />
+      </Component>
+
+      <Component Id="MenuShortcut" Directory="MenuFolder">
+        <Shortcut Id="ToolShortcut"
+                  Name="$(var.ProductName)"
+                  Target="[INSTALLFOLDER]BinBackTestTool.exe"
+                  Arguments="&quot;$(var.ProductName)&quot;"
+                  WorkingDirectory="INSTALLFOLDER" />
+        <RemoveFolder Id="RemoveMenuFolder" On="uninstall" />
+        <RegistryValue Root="HKLM" Key="SOFTWARE\BinBackTest Vendor\$(var.ProductName)\Installer"
+                       Name="Shortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+
+      <!-- Deliberate leftovers: Permanent components stay after uninstall. -->
+      <Component Id="DataLeftover" Directory="DataFolder" Permanent="yes">
+        <File Source="$(var.PayloadDir)\settings.ini" KeyPath="yes" />
+      </Component>
+      <Component Id="RegistryLeftover" Directory="INSTALLFOLDER" Permanent="yes">
+        <RegistryValue Root="HKLM" Key="SOFTWARE\BinBackTest Vendor\$(var.ProductName)"
+                       Name="InstallPath" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+      </Component>
+    </Feature>
+  </Package>
+</Wix>

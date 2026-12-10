@@ -1,0 +1,11 @@
+<Page x:Class="BinBack.App.Views.StoreAppsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:res="clr-namespace:BinBack.App.Resources"
+      xmlns:views="clr-namespace:BinBack.App.Views"
+      Title="{x:Static res:Strings.Nav_StoreApps}"
+      Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+      ScrollViewer.CanContentScroll="False">
+    <!-- CanContentScroll=False: the list scrolls itself (see ProgramsPage). -->
+    <views:ProgramListView />
+</Page>

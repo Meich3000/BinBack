@@ -1,0 +1,133 @@
+﻿<Application x:Class="BinBack.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Initial value only: App.OnStartup applies the Windows theme and SystemThemeWatcher follows changes. -->
+                <ui:ThemesDictionary Theme="Light" />
+                <ui:ControlsDictionary />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+
+            <!--
+                Lists (DataGrid) in light and dark: every brush is a WPF-UI theme resource, referenced dynamically, so it
+                follows ApplicationThemeManager/SystemThemeWatcher. Views must base their own row styles on ListRowStyle,
+                never on {x:Type DataGridRow}: that is WPF's built-in Aero2 row style with a white SystemColors.WindowBrush
+                background (white text on white in dark mode).
+            -->
+            <SolidColorBrush x:Key="ListRowSelectedBrush" Color="{DynamicResource SystemAccentColorSecondary}" Opacity="0.22" />
+            <SolidColorBrush x:Key="ListRowHoverBrush" Color="{DynamicResource SystemAccentColorSecondary}" Opacity="0.10" />
+
+            <Style x:Key="ListRowStyle" TargetType="DataGridRow" BasedOn="{StaticResource DefaultDataGridRowStyle}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <!-- WPF-UI's row template hover = light accent tint, selection = stronger accent tint plus accent pill. -->
+                        <ControlTemplate TargetType="DataGridRow">
+                            <Border x:Name="RowBorder"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="{DynamicResource ControlCornerRadius}"
+                                    SnapsToDevicePixels="True">
+                                <SelectiveScrollingGrid>
+                                    <SelectiveScrollingGrid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </SelectiveScrollingGrid.ColumnDefinitions>
+                                    <SelectiveScrollingGrid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </SelectiveScrollingGrid.RowDefinitions>
+                                    <DataGridCellsPresenter Grid.Column="1"
+                                                            ItemsPanel="{TemplateBinding ItemsPanel}"
+                                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                    <DataGridDetailsPresenter Grid.Row="1"
+                                                              Grid.Column="1"
+                                                              SelectiveScrollingGrid.SelectiveScrollingOrientation="Both"
+                                                              Visibility="{TemplateBinding DetailsVisibility}" />
+                                    <DataGridRowHeader Grid.Row="0"
+                                                       Grid.RowSpan="2"
+                                                       Grid.Column="0"
+                                                       SelectiveScrollingGrid.SelectiveScrollingOrientation="Vertical" />
+                                    <!--
+                                        Overlay at the left edge of the cells column, not in the Auto column of the row
+                                        header: showing it on selection must not widen that column (cells would shift).
+                                    -->
+                                    <Rectangle x:Name="SelectionPill"
+                                               Grid.Row="0"
+                                               Grid.Column="1"
+                                               SelectiveScrollingGrid.SelectiveScrollingOrientation="Vertical"
+                                               IsHitTestVisible="False"
+                                               Width="3"
+                                               Height="18"
+                                               HorizontalAlignment="Left"
+                                               VerticalAlignment="Center"
+                                               RadiusX="2"
+                                               RadiusY="2"
+                                               Fill="{DynamicResource ListViewItemPillFillBrush}"
+                                               Visibility="Collapsed" />
+                                </SelectiveScrollingGrid>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="RowBorder" Property="Background" Value="{DynamicResource ListRowHoverBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter TargetName="RowBorder" Property="Background" Value="{DynamicResource ListRowSelectedBrush}" />
+                                    <Setter TargetName="SelectionPill" Property="Visibility" Value="Visible" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!--
+                "Danger" buttons (Erzwungen entfernen, Ausgewählte löschen): WPF-UI paints them with the fixed palette red
+                and white text (contrast 3.7 in dark mode). The theme's critical fill with the theme's inverse text is
+                readable in light and dark. Only while enabled: a disabled button keeps WPF-UI's disabled look (a style
+                trigger would override its template's disabled text colour). Accent ("Primary") buttons keep WPF-UI's
+                accent fill; their text colour follows the accent (App.UpdateAccentButtonText).
+            -->
+            <Style TargetType="ui:Button" BasedOn="{StaticResource DefaultUiButtonStyle}">
+                <Style.Triggers>
+                    <MultiTrigger>
+                        <MultiTrigger.Conditions>
+                            <Condition Property="Appearance" Value="Danger" />
+                            <Condition Property="IsEnabled" Value="True" />
+                        </MultiTrigger.Conditions>
+                        <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                        <Setter Property="MouseOverBackground">
+                            <Setter.Value>
+                                <SolidColorBrush Color="{DynamicResource SystemFillColorCritical}" Opacity="0.9" />
+                            </Setter.Value>
+                        </Setter>
+                        <Setter Property="PressedBackground">
+                            <Setter.Value>
+                                <SolidColorBrush Color="{DynamicResource SystemFillColorCritical}" Opacity="0.8" />
+                            </Setter.Value>
+                        </Setter>
+                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorInverseBrush}" />
+                        <Setter Property="PressedForeground" Value="{DynamicResource TextFillColorInverseBrush}" />
+                    </MultiTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Implicit for every DataGrid: WPF-UI's style on a card surface with subtle alternating rows. -->
+            <Style TargetType="DataGrid" BasedOn="{StaticResource DefaultDataGridStyle}">
+                <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                <Setter Property="RowBackground" Value="Transparent" />
+                <Setter Property="AlternatingRowBackground" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                <Setter Property="AlternationCount" Value="2" />
+                <Setter Property="GridLinesVisibility" Value="None" />
+                <Setter Property="RowStyle" Value="{StaticResource ListRowStyle}" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

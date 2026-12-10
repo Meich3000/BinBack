@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve"><value>BinBack</value></data>
+  <data name="Nav_Programs" xml:space="preserve"><value>Programme</value></data>
+  <data name="Nav_StoreApps" xml:space="preserve"><value>Store-Apps</value></data>
+  <data name="Nav_History" xml:space="preserve"><value>Verlauf</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Einstellungen</value></data>
+  <data name="Search_Placeholder" xml:space="preserve"><value>Suchen…</value></data>
+  <data name="ShowSystemEntries" xml:space="preserve"><value>Systemeinträge anzeigen</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Aktualisieren</value></data>
+  <data name="Column_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Column_Publisher" xml:space="preserve"><value>Hersteller</value></data>
+  <data name="Column_Version" xml:space="preserve"><value>Version</value></data>
+  <data name="Column_Size" xml:space="preserve"><value>Größe</value></data>
+  <data name="Column_Date" xml:space="preserve"><value>Installiert</value></data>
+  <data name="Column_Type" xml:space="preserve"><value>Typ</value></data>
+  <data name="Column_State" xml:space="preserve"><value>Zustand</value></data>
+  <data name="Kind_Msi" xml:space="preserve"><value>MSI</value></data>
+  <data name="Kind_Exe" xml:space="preserve"><value>EXE</value></data>
+  <data name="Kind_Store" xml:space="preserve"><value>Store</value></data>
+  <data name="Arch_X64" xml:space="preserve"><value>64-Bit</value></data>
+  <data name="Arch_X86" xml:space="preserve"><value>32-Bit</value></data>
+  <data name="State_Ok" xml:space="preserve"><value>ok</value></data>
+  <data name="State_Broken" xml:space="preserve"><value>defekt</value></data>
+  <data name="State_Blocked" xml:space="preserve"><value>gesperrt</value></data>
+  <data name="BlockedReason_ForeignAdmin" xml:space="preserve"><value>Dieses Programm gehört zum angemeldeten Benutzer {0}. BinBack läuft unter einem anderen Administratorkonto und kann es deshalb weder deinstallieren noch entfernen.</value></data>
+  <data name="BlockedReason_ForceOnlyBroken" xml:space="preserve"><value>Erzwungenes Entfernen gibt es nur für defekte Einträge (Deinstaller fehlt). Zuerst deinstallieren – schlägt das fehl, wird erzwungenes Entfernen angeboten.</value></data>
+  <data name="ForeignAdmin_Title" xml:space="preserve"><value>Anderes Administratorkonto</value></data>
+  <data name="ForeignAdmin_Message" xml:space="preserve"><value>BinBack läuft unter einem anderen Administratorkonto als der angemeldete Benutzer {0}. Dessen Programme werden angezeigt, Deinstallieren und erzwungenes Entfernen sind für sie aber gesperrt.</value></data>
+  <data name="Uninstall" xml:space="preserve"><value>Deinstallieren</value></data>
+  <data name="ForceRemove" xml:space="preserve"><value>Erzwungen entfernen</value></data>
+  <data name="Loading" xml:space="preserve"><value>Programme werden geladen…</value></data>
+  <data name="LoadError_Title" xml:space="preserve"><value>Die Programmliste konnte nicht geladen werden</value></data>
+  <data name="ActionError_Title" xml:space="preserve"><value>Die Aktion ist fehlgeschlagen</value></data>
+  <data name="NoPrograms" xml:space="preserve"><value>Keine Programme gefunden.</value></data>
+  <data name="Details_NoSelection" xml:space="preserve"><value>Wählen Sie ein Programm aus, um seine Details zu sehen.</value></data>
+  <data name="Detail_InstallLocation" xml:space="preserve"><value>Installationsordner</value></data>
+  <data name="Detail_UninstallString" xml:space="preserve"><value>Deinstallationsbefehl</value></data>
+  <data name="Detail_RegistryKey" xml:space="preserve"><value>Registrierungsschlüssel</value></data>
+  <data name="Detail_ProductCode" xml:space="preserve"><value>Produktcode</value></data>
+  <data name="Detail_Package" xml:space="preserve"><value>Paket</value></data>
+  <data name="Detail_BelongsTo" xml:space="preserve"><value>Gehört zu</value></data>
+  <data name="Detail_ChainedPackages" xml:space="preserve"><value>Verkettete Pakete</value></data>
+  <data name="Detail_DefaultValue" xml:space="preserve"><value>(Standard)</value></data>
+  <data name="Detail_RegistryValues" xml:space="preserve"><value>Registrierungswerte</value></data>
+  <data name="Detail_PackageFullName" xml:space="preserve"><value>Vollständiger Paketname</value></data>
+  <data name="Detail_PackageFamilyName" xml:space="preserve"><value>Paketfamilienname</value></data>
+  <data name="Detail_ValuesError" xml:space="preserve"><value>Die Registrierungswerte konnten nicht gelesen werden: {0}</value></data>
+  <data name="Detail_ValueKind" xml:space="preserve"><value>Typ</value></data>
+  <data name="Detail_ValueData" xml:space="preserve"><value>Daten</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Installationsordner öffnen</value></data>
+  <data name="OpenRegistry" xml:space="preserve"><value>In Regedit öffnen</value></data>
+  <data name="StartupError_Title" xml:space="preserve"><value>BinBack konnte nicht gestartet werden</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Backup_Unavailable_Title" xml:space="preserve"><value>Sicherungen nicht verfügbar</value></data>
+  <data name="Backup_Unavailable_Message" xml:space="preserve"><value>{0}
+
+BinBack läuft weiter, aber alle Aktionen, die eine Sicherung benötigen, sind gesperrt.</value></data>
+
+  <!-- Task 16: Verlauf -->
+  <data name="History_Intro" xml:space="preserve"><value>Reste werden vor dem Löschen gesichert (außer nach Bestätigung „ohne Sicherung“). „Rückgängig“ legt die gesicherten Einträge wieder an; Dateien, Registry-Werte und Aufgaben, die wieder vorhanden sind, werden nicht überschrieben, sondern gemeldet.</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>Es gibt noch keine Sicherungen.</value></data>
+  <data name="History_LoadError" xml:space="preserve"><value>Die Sicherungen konnten nicht gelesen werden: {0}</value></data>
+  <data name="History_Unavailable" xml:space="preserve"><value>Rückgängig und das Löschen alter Sicherungen sind gesperrt, weil der Sicherungsordner nicht sicher ist: {0}</value></data>
+  <data name="Column_Program" xml:space="preserve"><value>Programm</value></data>
+  <data name="Column_BackupDate" xml:space="preserve"><value>Gesichert am</value></data>
+  <data name="Column_Items" xml:space="preserve"><value>Einträge</value></data>
+  <data name="Column_Folder" xml:space="preserve"><value>Ordner</value></data>
+  <data name="Undo" xml:space="preserve"><value>Rückgängig</value></data>
+  <data name="ConfirmUndo_Title" xml:space="preserve"><value>Löschen rückgängig machen</value></data>
+  <data name="ConfirmUndo_Message" xml:space="preserve"><value>Die {0} gesicherten Einträge von „{1}“ vom {2} wiederherstellen?
+
+Vorhandene Dateien, Registry-Werte und Aufgaben werden nicht überschrieben, sondern als Konflikt gemeldet.</value></data>
+  <data name="ConfirmUndo_Primary" xml:space="preserve"><value>Wiederherstellen</value></data>
+  <data name="Undo_Busy" xml:space="preserve"><value>Wird wiederhergestellt …</value></data>
+  <data name="UndoFailed" xml:space="preserve"><value>Die Sicherung konnte nicht wiederhergestellt werden: {0}</value></data>
+  <data name="UndoReport_Title" xml:space="preserve"><value>Rückgängig abgeschlossen</value></data>
+  <data name="UndoReport_Summary" xml:space="preserve"><value>Wiederhergestellt: {0} · Nicht überschrieben (bereits vorhanden): {1} · Fehler: {2}</value></data>
+  <data name="UndoReport_Conflicts" xml:space="preserve"><value>Nicht überschrieben, weil bereits vorhanden:</value></data>
+  <data name="UndoReport_Errors" xml:space="preserve"><value>Fehler:</value></data>
+  <data name="UndoReport_Restored" xml:space="preserve"><value>Wiederhergestellt:</value></data>
+  <data name="List_More" xml:space="preserve"><value>… und {0} weitere (siehe Protokoll)</value></data>
+  <data name="DeleteOld" xml:space="preserve"><value>Sicherungen älter als 30 Tage löschen</value></data>
+  <data name="DeleteOld_Title" xml:space="preserve"><value>Alte Sicherungen löschen</value></data>
+  <data name="DeleteOld_Message" xml:space="preserve"><value>Sicherungen älter als 30 Tage: {0}. Das Löschen ist endgültig: Die betroffenen Löschvorgänge lassen sich danach nicht mehr rückgängig machen.
+
+{1}</value></data>
+  <data name="DeleteOld_Primary" xml:space="preserve"><value>Endgültig löschen</value></data>
+  <data name="DeleteOld_Keep" xml:space="preserve"><value>Behalten</value></data>
+  <data name="DeleteOld_Busy" xml:space="preserve"><value>Alte Sicherungen werden gelöscht …</value></data>
+  <data name="DeleteOld_None" xml:space="preserve"><value>Es gibt keine Sicherungen, die älter als 30 Tage sind.</value></data>
+  <data name="DeleteOld_Failed" xml:space="preserve"><value>Die alten Sicherungen konnten nicht ermittelt werden: {0}</value></data>
+  <data name="DeleteOld_Report" xml:space="preserve"><value>Gelöschte Sicherungen: {0} von {1}.</value></data>
+  <data name="DeleteOld_Kept" xml:space="preserve"><value>Nicht gelöscht:</value></data>
+
+  <!-- Task 16: Einstellungen -->
+  <data name="Settings_Uninstall" xml:space="preserve"><value>Deinstallieren</value></data>
+  <data name="Settings_CreateRestorePoint" xml:space="preserve"><value>Vor dem Deinstallieren einen Wiederherstellungspunkt erstellen</value></data>
+  <data name="Settings_CreateRestorePoint_Help" xml:space="preserve"><value>Dauert länger und setzt den Windows-Computerschutz auf dem Systemlaufwerk voraus. Windows kann ihn auslassen, wenn kurz vorher schon ein Wiederherstellungspunkt erstellt wurde.</value></data>
+  <data name="Settings_Silent" xml:space="preserve"><value>Standardmäßig still deinstallieren</value></data>
+  <data name="Settings_Silent_Help" xml:space="preserve"><value>Setzt „Still deinstallieren“ in der Bestätigung vorab. Der Deinstallations-Assistent des Programms erscheint dann nicht; nicht jedes Programm unterstützt das.</value></data>
+  <data name="Settings_Folders" xml:space="preserve"><value>Datenordner</value></data>
+  <data name="Settings_BackupFolder" xml:space="preserve"><value>Sicherungen</value></data>
+  <data name="Settings_LogFolder" xml:space="preserve"><value>Protokoll</value></data>
+  <data name="Settings_About" xml:space="preserve"><value>Über</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>Version</value></data>
+  <data name="Settings_License" xml:space="preserve"><value>Lizenz</value></data>
+  <data name="Settings_LicenseValue" xml:space="preserve"><value>GPL-3.0</value></data>
+  <data name="Settings_Copyright" xml:space="preserve"><value>Copyright © 2026 Meich3000</value></data>
+  <data name="Settings_Warranty" xml:space="preserve"><value>BinBack ist freie Software: Sie dürfen das Programm unter den Bedingungen der GNU General Public License, Version 3, weitergeben und verändern. Es wird ohne jede Gewährleistung bereitgestellt, soweit gesetzlich zulässig. Prüfen Sie die Funde vor dem Löschen. Gesicherte Reste lassen sich im Verlauf wiederherstellen; was der Deinstaller des Herstellers selbst entfernt, sichert BinBack nicht.</value></data>
+  <data name="Settings_LicenseTexts" xml:space="preserve"><value>Lizenztexte und Drittanbieter-Hinweise</value></data>
+  <data name="Settings_Trademark" xml:space="preserve"><value>Windows ist eine Marke der Microsoft-Unternehmensgruppe. BinBack ist ein unabhängiges Projekt und steht in keiner Verbindung zu Microsoft.</value></data>
+  <data name="Settings_Repository" xml:space="preserve"><value>Quellcode</value></data>
+  <data name="Settings_RepositoryUrl" xml:space="preserve"><value>https://github.com/Meich3000/BinBack</value></data>
+  <data name="Settings_SaveFailed_Title" xml:space="preserve"><value>Einstellungen nicht gespeichert</value></data>
+  <data name="Settings_SaveFailed_Message" xml:space="preserve"><value>Die Einstellungen konnten nicht gespeichert werden; es gelten weiter die bisherigen Werte. Einzelheiten stehen im Protokoll.</value></data>
+
+  <!-- Task 15: Ablauf Deinstallieren -->
+  <data name="Cancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="Yes" xml:space="preserve"><value>Ja</value></data>
+  <data name="No" xml:space="preserve"><value>Nein</value></data>
+  <data name="Close" xml:space="preserve"><value>Schließen</value></data>
+  <data name="Continue" xml:space="preserve"><value>Fortfahren</value></data>
+  <data name="Unknown" xml:space="preserve"><value>unbekannt</value></data>
+  <data name="PleaseWait" xml:space="preserve"><value>Bitte warten</value></data>
+  <data name="Flow_Unavailable_Title" xml:space="preserve"><value>Nicht verfügbar</value></data>
+  <data name="Flow_Unavailable_Message" xml:space="preserve"><value>Deinstallieren und Entfernen sind gesperrt, weil keine Sicherung angelegt werden kann: {0}</value></data>
+  <data name="ConfirmUninstall_Title" xml:space="preserve"><value>Programm deinstallieren</value></data>
+  <data name="ConfirmUninstall_Message" xml:space="preserve"><value>Soll dieses Programm deinstalliert werden?
+
+Name: {0}
+Hersteller: {1}
+Version: {2}</value></data>
+  <data name="ConfirmUninstall_Silent" xml:space="preserve"><value>Still deinstallieren</value></data>
+  <data name="WritableUninstaller_Title" xml:space="preserve"><value>Deinstaller an ungeschütztem Ort</value></data>
+  <data name="WritableUninstaller_Message" xml:space="preserve"><value>Der Deinstaller liegt an einem Ort, den auch Standardbenutzer ändern können:
+{0}
+
+BinBack startet ihn mit Administratorrechten. Fahren Sie nur fort, wenn Sie dieser Datei vertrauen.</value></data>
+  <data name="RestorePoint_Title" xml:space="preserve"><value>Wiederherstellungspunkt</value></data>
+  <data name="RestorePoint_Busy" xml:space="preserve"><value>Wiederherstellungspunkt wird angelegt …</value></data>
+  <data name="RestorePoint_ProtectionOff" xml:space="preserve"><value>Der Computerschutz ist ausgeschaltet, deshalb wurde kein Wiederherstellungspunkt angelegt.</value></data>
+  <data name="RestorePoint_Skipped" xml:space="preserve"><value>Windows hat keinen neuen Wiederherstellungspunkt angelegt (höchstens einer pro 24 Stunden).</value></data>
+  <data name="RestorePoint_Failed" xml:space="preserve"><value>Der Wiederherstellungspunkt konnte nicht angelegt werden: {0}
+
+Trotzdem fortfahren?</value></data>
+  <data name="Preparing_Message" xml:space="preserve"><value>Kennungen des Programms werden gesammelt …</value></data>
+  <data name="Running_Title" xml:space="preserve"><value>{0} wird deinstalliert</value></data>
+  <data name="Running_Message" xml:space="preserve"><value>Warten auf das Ende des Deinstallers …</value></data>
+  <data name="StopWaiting" xml:space="preserve"><value>Nicht mehr warten</value></data>
+  <data name="AskScan_Title" xml:space="preserve"><value>Deinstallation abgeschlossen</value></data>
+  <data name="AskScan_Message" xml:space="preserve"><value>{0} wurde deinstalliert. Nach Resten suchen?</value></data>
+  <data name="StillRunning_Title" xml:space="preserve"><value>Deinstallation läuft noch</value></data>
+  <data name="StillRunning_Message" xml:space="preserve"><value>Der Eintrag von {0} ist entfernt, aber die Deinstallation läuft noch im Hintergrund. Warten Sie, bis sie beendet ist, und starten Sie dann die Restsuche.</value></data>
+  <data name="StillRunning_Confirm" xml:space="preserve"><value>Ist beendet – jetzt suchen</value></data>
+  <data name="DontSearch" xml:space="preserve"><value>Nicht suchen</value></data>
+  <data name="AskForce_Title" xml:space="preserve"><value>Deinstallation nicht vollständig</value></data>
+  <data name="AskForce_Message" xml:space="preserve"><value>Die Deinstallation von {0} ist nicht vollständig.{1}
+
+Erzwungen entfernen? Dabei werden Prozesse aus dem Installationsordner beendet und zugehörige Dienste gestoppt.</value></data>
+  <data name="ConfirmForce_Title" xml:space="preserve"><value>Erzwungen entfernen</value></data>
+  <data name="ConfirmForce_Message" xml:space="preserve"><value>{0} erzwungen entfernen?
+
+Dabei werden Prozesse aus dem Installationsordner beendet, zugehörige Dienste gestoppt und bei MSI-Paketen das Produkt über Windows Installer entfernt. Die Reste werden danach zur Prüfung angezeigt.</value></data>
+  <data name="Forcing_Message" xml:space="preserve"><value>Prozesse und Dienste werden beendet, das Produkt wird entfernt …</value></data>
+  <data name="ForcedReport_Title" xml:space="preserve"><value>Erzwungenes Entfernen</value></data>
+  <data name="ForcedReport_Processes" xml:space="preserve"><value>Beendete Prozesse:</value></data>
+  <data name="ForcedReport_Services" xml:space="preserve"><value>Gestoppte Dienste:</value></data>
+  <data name="ForcedReport_Problems" xml:space="preserve"><value>Probleme:</value></data>
+  <data name="ChainedPackages_Title" xml:space="preserve"><value>Verkettete Pakete</value></data>
+  <data name="ChainedPackages_Message" xml:space="preserve"><value>Diese MSI-Pakete wurden zusammen mit {0} installiert und werden von keinem anderen installierten Paketbündel verwendet. Wählen Sie die aus, die ebenfalls erzwungen entfernt werden sollen.</value></data>
+  <data name="ChainedPackages_Confirm" xml:space="preserve"><value>Ausgewählte entfernen</value></data>
+  <data name="Scanning_Message" xml:space="preserve"><value>Nach Resten wird gesucht …</value></data>
+  <data name="ScanFailed" xml:space="preserve"><value>Die Restsuche ist fehlgeschlagen: {0}</value></data>
+  <data name="NoLeftovers_Title" xml:space="preserve"><value>Restsuche</value></data>
+  <data name="NoLeftovers_Message" xml:space="preserve"><value>Keine Reste von {0} gefunden.</value></data>
+  <data name="Reboot_Title" xml:space="preserve"><value>Neustart erforderlich</value></data>
+  <data name="Reboot_Message" xml:space="preserve"><value>Starten Sie Windows neu, um das Entfernen abzuschließen.</value></data>
+  <data name="Cancelled_Title" xml:space="preserve"><value>Deinstallation abgebrochen</value></data>
+  <data name="Cancelled_Message" xml:space="preserve"><value>Die Deinstallation von {0} wurde abgebrochen. Sonst wurde nichts verändert.</value></data>
+  <data name="Blocked_Title" xml:space="preserve"><value>Nicht möglich</value></data>
+  <data name="NotInstalled_Title" xml:space="preserve"><value>Nicht mehr installiert</value></data>
+  <data name="NotInstalled_Message" xml:space="preserve"><value>Das Programm {0} ist nicht mehr installiert. Die Liste wird aktualisiert.</value></data>
+  <data name="StillRunningIncomplete_Message" xml:space="preserve"><value>Das Deinstallationsprogramm von {0} läuft noch. Warten Sie, bis es beendet ist, bevor etwas erzwungen entfernt wird.</value></data>
+  <data name="StillRunningIncomplete_Confirm" xml:space="preserve"><value>Ist beendet</value></data>
+
+  <!-- Task 15: Seite Reste -->
+  <data name="Leftovers_Title" xml:space="preserve"><value>Reste von {0}</value></data>
+  <data name="Leftovers_Intro" xml:space="preserve"><value>Prüfen Sie die Funde. Ausgewählte Einträge werden gesichert und danach gelöscht.</value></data>
+  <data name="Leftovers_Selected" xml:space="preserve"><value>{0} ausgewählt</value></data>
+  <data name="LeftoverGroup_Registry" xml:space="preserve"><value>Registry</value></data>
+  <data name="LeftoverGroup_Files" xml:space="preserve"><value>Dateien und Ordner</value></data>
+  <data name="LeftoverGroup_ServicesTasks" xml:space="preserve"><value>Dienste und Aufgaben</value></data>
+  <data name="LeftoverGroup_Shortcuts" xml:space="preserve"><value>Verknüpfungen</value></data>
+  <data name="LeftoverGroup_InfoOnly" xml:space="preserve"><value>Nur zur Info</value></data>
+  <data name="Confidence_Safe" xml:space="preserve"><value>Sicher</value></data>
+  <data name="Confidence_Likely" xml:space="preserve"><value>Wahrscheinlich</value></data>
+  <data name="Confidence_Unsafe" xml:space="preserve"><value>Unsicher</value></data>
+  <data name="Leftover_Locked" xml:space="preserve"><value>gesperrt – nicht löschbar</value></data>
+  <data name="Leftover_Protected" xml:space="preserve"><value>geschützt – nicht löschbar</value></data>
+  <data name="Leftover_InfoOnly" xml:space="preserve"><value>nur Anzeige – wird nicht verändert</value></data>
+  <data name="Column_Path" xml:space="preserve"><value>Pfad</value></data>
+  <data name="Column_Confidence" xml:space="preserve"><value>Einstufung</value></data>
+  <data name="Column_Reason" xml:space="preserve"><value>Begründung</value></data>
+  <data name="Column_Result" xml:space="preserve"><value>Ergebnis</value></data>
+  <data name="SelectAllSafe" xml:space="preserve"><value>Alle sicheren auswählen</value></data>
+  <data name="DeleteSelected" xml:space="preserve"><value>Ausgewählte löschen</value></data>
+  <data name="Finish" xml:space="preserve"><value>Fertig</value></data>
+  <data name="Working_Estimating" xml:space="preserve"><value>Größe der Sicherung wird ermittelt …</value></data>
+  <data name="Working_BackingUp" xml:space="preserve"><value>Sicherung wird angelegt …</value></data>
+  <data name="Working_Removing" xml:space="preserve"><value>Wird gelöscht …</value></data>
+  <data name="ConfirmDelete_Title" xml:space="preserve"><value>Reste löschen</value></data>
+  <data name="ConfirmDelete_Message" xml:space="preserve"><value>{0} ausgewählte Einträge sichern und löschen?</value></data>
+  <data name="ConfirmDelete_Primary" xml:space="preserve"><value>Sichern und löschen</value></data>
+  <data name="LargeBackup_Title" xml:space="preserve"><value>Große Sicherung</value></data>
+  <data name="LargeBackup_Message" xml:space="preserve"><value>Die Sicherung benötigt {0}. Freier Platz auf dem Sicherungslaufwerk: {1}.
+
+Sicherung trotzdem anlegen?</value></data>
+  <data name="LargeBackup_Primary" xml:space="preserve"><value>Sicherung anlegen</value></data>
+  <data name="WithoutBackup_Title" xml:space="preserve"><value>Ohne Sicherung</value></data>
+  <data name="WithoutBackup_Message" xml:space="preserve"><value>Diese Einträge konnten nicht vollständig gesichert werden:
+
+{0}
+
+Trotzdem löschen? Sie lassen sich nicht wiederherstellen.</value></data>
+  <data name="WithoutBackup_Primary" xml:space="preserve"><value>Ohne Sicherung löschen</value></data>
+  <data name="WithoutBackup_Close" xml:space="preserve"><value>Behalten</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Die Sicherung konnte nicht angelegt werden – es wurde nichts gelöscht: {0}</value></data>
+  <data name="UserMsiNoProductCode" xml:space="preserve"><value>Pro-Benutzer-MSI-Eintrag ohne gültigen Produktcode – nicht ausgeführt. Bitte über die Windows-Einstellungen (Apps) entfernen.</value></data>
+  <data name="UserMsiDeElevationFailed" xml:space="preserve"><value>Pro-Benutzer-MSI wird nur ohne Adminrechte deinstalliert, das ist hier nicht möglich (z. B. Explorer läuft mit Adminrechten) – nicht ausgeführt.</value></data>
+  <data name="RemoveFailed" xml:space="preserve"><value>Löschen fehlgeschlagen: {0}</value></data>
+  <data name="ResultsUnavailable_Title" xml:space="preserve"><value>Ergebnis</value></data>
+  <data name="ResultsUnavailable" xml:space="preserve"><value>Ergebnis konnte nicht angezeigt werden – siehe Verlauf/Protokoll.</value></data>
+  <data name="Result_Removed" xml:space="preserve"><value>Entfernt</value></data>
+  <data name="Result_PendingReboot" xml:space="preserve"><value>Wird beim Neustart entfernt</value></data>
+  <data name="Result_NotRemoved" xml:space="preserve"><value>Nicht entfernt</value></data>
+  <data name="Leftovers_Summary" xml:space="preserve"><value>{0} entfernt, {1} beim Neustart, {2} nicht entfernt. Sicherung: {3}</value></data>
+
+  <!-- Begründungen (ReasonTexts: "Reason_" + ReasonKey, '.' durch '_' ersetzt) -->
+  <data name="Reason_scan_inInstallFolder" xml:space="preserve"><value>liegt im Installationsordner</value></data>
+  <data name="Reason_scan_installFolderUnreliable" xml:space="preserve"><value>unsicherer Installationsordner, nur wenn er nach den übrigen Löschungen leer ist</value></data>
+  <data name="Reason_scan_appDataExactName" xml:space="preserve"><value>Ordner mit genauem Programmnamen in AppData</value></data>
+  <data name="Reason_scan_exactNameFolder" xml:space="preserve"><value>Ordner mit genauem Programmnamen in ProgramData</value></data>
+  <data name="Reason_scan_programFilesName" xml:space="preserve"><value>Ordner mit Programmnamen in Program Files</value></data>
+  <data name="Reason_scan_exactNameKey" xml:space="preserve"><value>Registry-Schlüssel mit genauem Programmnamen</value></data>
+  <data name="Reason_scan_nameSimilar" xml:space="preserve"><value>Name ähnlich dem Programmnamen (ohne Version)</value></data>
+  <data name="Reason_scan_publisherOnly" xml:space="preserve"><value>Hersteller-Ordner/-Schlüssel, nur wenn er nach den übrigen Löschungen leer ist</value></data>
+  <data name="Reason_scan_publisherProductKey" xml:space="preserve"><value>Registry-Schlüssel Hersteller\Programm</value></data>
+  <data name="Reason_scan_runValue" xml:space="preserve"><value>Autostart-Eintrag zeigt in den Installationsordner</value></data>
+  <data name="Reason_scan_appPath" xml:space="preserve"><value>App-Paths-Eintrag zeigt in den Installationsordner</value></data>
+  <data name="Reason_scan_service" xml:space="preserve"><value>Dienst, dessen Programm im Installationsordner liegt</value></data>
+  <data name="Reason_scan_serviceDriverInfo" xml:space="preserve"><value>Treiberdienst im Installationsordner – nur Anzeige, wird nie gelöscht</value></data>
+  <data name="Reason_scan_task" xml:space="preserve"><value>geplante Aufgabe zeigt in den Installationsordner</value></data>
+  <data name="Reason_scan_shortcut" xml:space="preserve"><value>Verknüpfung zeigt in den Installationsordner</value></data>
+  <data name="Reason_scan_shortcutMissingTarget" xml:space="preserve"><value>Verknüpfung, deren Ziel im Installationsordner nicht mehr existiert</value></data>
+  <data name="Reason_scan_comServer" xml:space="preserve"><value>COM-Registrierung zeigt in den Installationsordner</value></data>
+  <data name="Reason_scan_storePackageFolder" xml:space="preserve"><value>Datenordner der Store-App</value></data>
+  <data name="Reason_scan_cachedMsi" xml:space="preserve"><value>zwischengespeichertes Installationspaket dieses Produkts</value></data>
+  <data name="Reason_scan_infoPath" xml:space="preserve"><value>PATH enthält den Installationsordner – nur Anzeige</value></data>
+  <data name="Reason_scan_infoSharedDlls" xml:space="preserve"><value>SharedDLLs-Zähler für eine Datei im Installationsordner – nur Anzeige</value></data>
+  <data name="Reason_scan_infoFileAssoc" xml:space="preserve"><value>Dateizuordnung zeigt in den Installationsordner – nur Anzeige</value></data>
+  <data name="Reason_msi_product" xml:space="preserve"><value>Produktregistrierung von Windows Installer</value></data>
+  <data name="Reason_msi_features" xml:space="preserve"><value>Feature-Registrierung von Windows Installer</value></data>
+  <data name="Reason_msi_userdata" xml:space="preserve"><value>Produktdaten von Windows Installer (UserData)</value></data>
+  <data name="Reason_msi_upgradecode" xml:space="preserve"><value>UpgradeCode-Verweis dieses Produkts bei Windows Installer</value></data>
+  <data name="Reason_msi_component" xml:space="preserve"><value>Komponentenverweis dieses Produkts bei Windows Installer</value></data>
+  <data name="Reason_msi_managed" xml:space="preserve"><value>Windows-Installer-Registrierung einer verwalteten Installation</value></data>
+  <data name="Reason_msi_dependency" xml:space="preserve"><value>Abhängigkeitseintrag dieses Produkts bei Windows Installer</value></data>
+  <data name="Reason_forced_uninstallKey" xml:space="preserve"><value>eigener Uninstall-Eintrag des Programms</value></data>
+  <data name="Reason_backup_notFound" xml:space="preserve"><value>existiert nicht mehr</value></data>
+  <data name="Reason_backup_accessDenied" xml:space="preserve"><value>Zugriff verweigert</value></data>
+  <data name="Reason_backup_locked" xml:space="preserve"><value>von einem anderen Programm verwendet</value></data>
+  <data name="Reason_backup_readError" xml:space="preserve"><value>Lesefehler</value></data>
+  <data name="Reason_backup_unsupportedValue" xml:space="preserve"><value>Werttyp kann nicht exakt gesichert werden</value></data>
+  <data name="Reason_backup_reparseTargetUnknown" xml:space="preserve"><value>Ziel der Verknüpfung unbekannt</value></data>
+  <data name="Reason_backup_taskExportFailed" xml:space="preserve"><value>Aufgabe konnte nicht exportiert werden</value></data>
+  <data name="Reason_backup_changedSinceScan" xml:space="preserve"><value>geändert seit der Suche – nicht gelöscht</value></data>
+</root>

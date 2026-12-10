@@ -1,0 +1,30 @@
+<!--
+  BinBack Windows Sandbox configuration - TEMPLATE.
+  Windows Sandbox needs absolute host paths: do not open this file directly. Run
+    powershell -ExecutionPolicy Bypass -File tests\sandbox\prepare-sandbox.ps1
+  which replaces the REPO_ROOT placeholder with the repository root and writes tests\sandbox\BinBack.local.wsb (gitignored).
+
+  In the sandbox:
+    C:\BinBack     = <repo>\publish                    (read-only; BinBack.exe)
+    C:\TestInstallers   = <repo>\tests\sandbox\installers   (read-only; out\ = built installers,
+                                                             src\broken-package\ = broken-package script)
+  Networking is disabled (the app has no network functions; test installers need none).
+-->
+<Configuration>
+  <Networking>Disable</Networking>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>__REPO_ROOT__\publish</HostFolder>
+      <SandboxFolder>C:\BinBack</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>__REPO_ROOT__\tests\sandbox\installers</HostFolder>
+      <SandboxFolder>C:\TestInstallers</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>explorer.exe C:\TestInstallers</Command>
+  </LogonCommand>
+</Configuration>

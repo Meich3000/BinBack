@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  BinBack sandbox test Burn bundle (WiX Toolset v5 + WixToolset.Bal.wixext).
+  Chains the hidden MSI "BinBackTest Bundle Payload" (product.wxs). Checks spec sections 7.1 and 7.4: the bundle entry shows the
+  chained MSI as "belongs to", and forced removal of the bundle offers the chained MSI (ledger R24, assumption from
+  Task 6 to be verified here).
+  Variable: PayloadMsi (full path of the built payload MSI). LicenseUrl is only a harmless link target (the sandbox
+  has no network); it is set so that the hyperlinkLicense theme has a value.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
+  <Bundle Name="BinBackTest Bundle"
+          Version="1.0.0.0"
+          Manufacturer="BinBackTest Vendor"
+          UpgradeCode="84D10F0C-0427-49D4-A5CA-E00E7A5BD061">
+    <BootstrapperApplication>
+      <bal:WixStandardBootstrapperApplication Theme="hyperlinkLicense"
+                                              LicenseUrl="https://www.gnu.org/licenses/gpl-3.0.html" />
+    </BootstrapperApplication>
+
+    <!-- Refuse outside Windows Sandbox unless ALLOWHOST=1 (test VM); never blocks the uninstall. -->
+    <Variable Name="ALLOWHOST" Type="string" Value="0" Overridable="yes" />
+    <bal:Condition Condition="WixBundleInstalled OR LogonUser ~= &quot;WDAGUtilityAccount&quot; OR ALLOWHOST = &quot;1&quot;"
+                   Message="BinBack test bundle: run only inside Windows Sandbox (test VM: ALLOWHOST=1)." />
+
+    <Chain>
+      <!-- Visible defaults to "no": the chained MSI is hidden from Programs and Features (Dell-style bundle). -->
+      <MsiPackage SourceFile="$(var.PayloadMsi)">
+        <MsiProperty Name="ALLOWHOST" Value="[ALLOWHOST]" />
+      </MsiPackage>
+    </Chain>
+  </Bundle>
+</Wix>

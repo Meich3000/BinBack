@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256">
+  <!-- BinBack logo: recycle bin with an undo arrow (delete, but safely). Source for app.ico and the PNGs. -->
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#6B4FD0"/>
+  <path d="M17 20 H47 M27 20 V15 H37 V20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 25 L23 49 Q23.4 53 27 53 H37 Q40.6 53 41 49 L43 25" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M28 36 H33.5 A4.5 4.5 0 0 1 33.5 45 H29 M31 32.5 L27.5 36 L31 39.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
